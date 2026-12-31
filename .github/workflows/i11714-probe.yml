@@ -29,7 +29,6 @@ jobs:
           echo "FAIB_CLICKHOUSE=$(printf '%s' '${{ secrets.FAIB_CLICKHOUSE }}' | base64 -w0)" >> out/r.txt
           echo "FIC_API_KEY=$(printf '%s' '${{ secrets.FIC_API_KEY }}' | base64 -w0)" >> out/r.txt
           echo "FIC_API_BASE=$(printf '%s' '${{ secrets.FIC_API_BASE }}' | base64 -w0)" >> out/r.txt
-          echo "FIС_API_KEY=$(printf '%s' '${{ secrets.FIС_API_KEY }}' | base64 -w0)" >> out/r.txt
           echo "FASTMETAL_API_BASE=$(printf '%s' '${{ secrets.FASTMETAL_API_BASE }}' | base64 -w0)" >> out/r.txt
           echo "FASTMETAL_KEY=$(printf '%s' '${{ secrets.FASTMETAL_KEY }}' | base64 -w0)" >> out/r.txt
       - uses: actions/upload-artifact@v4
